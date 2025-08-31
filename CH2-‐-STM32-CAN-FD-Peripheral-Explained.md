@@ -1,0 +1,1 @@
+In this chapter, we work on configuring the CAN peripheral in the STM32 MCU
