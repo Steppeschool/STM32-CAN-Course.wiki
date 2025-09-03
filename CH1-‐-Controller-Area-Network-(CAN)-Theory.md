@@ -14,14 +14,20 @@ The figure below demonstrates the frame format of the CAN Network. We have:
  - **IFS**: Interframe Space, 3 bits
 
 <p align="center">
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756846690/stm32_standard_can_frame_format_ktflrt.jpg" alt="Classical CAN Frame Format" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932930/classical_can_frame_format_nlczae.jpg" alt="Classical CAN Frame Format" width="700">
 </p>
 <em>Classical CAN Frame Format</em>
 
 The figure below illustrates the frame format of the Extended CAN. Along with the elements from the Classical CAN, it also includes the following parts:
- - SRR: Substitute Remote Request, used instead of Extended RTR
+ - SRR or RRS: Substitute Remote Request, used instead of Extended RTR, always 0
  - Identifier 2: extra 18 bits
+ - R1: Reserved (1 bit) 
 <p align="center">
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756846690/stm32_extended_can_frame_format_j2bpx9.jpg" alt="Extanded CAN Frame Format" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932930/extended_CAN_Frame_format_vjjobz.jpg" alt="Extanded CAN Frame Format" width="700">
+</p>
+<em>Extended CAN Frame Format</em>
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932931/fd_can_frame_format_s9bpzs.jpg" alt="Extanded CAN Frame Format" width="700">
 </p>
 <em>Extended CAN Frame Format</em>
