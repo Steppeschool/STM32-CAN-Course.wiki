@@ -27,6 +27,10 @@ The figure below illustrates the frame format of the Extended CAN. Along with th
 </p>
 <em>Extended CAN Frame Format</em>
 
+The Figure below shows the frame format of the Flexible Data-Rate (FD) CAN. It has additional bit elements:
+ - **FDF**: Flexible Data Format, always recessive (1) in CAN FD Frame.
+ - **BRS**: Bit Rate Switch, 0 (dominant) - same bitrate, 1(recessive) - faster data rate in data fields
+ - **ESI**: Error state Indicator, 0 - error passive, 1 - error active 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932931/fd_can_frame_format_s9bpzs.jpg" alt="Extanded CAN Frame Format" width="700">
 </p>
