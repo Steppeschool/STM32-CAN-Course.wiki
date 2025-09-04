@@ -11,8 +11,32 @@ With CAN, on the other hand, every part can send its data directly on the bus, a
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018214/can_interface_jnsclf.jpg" alt="CAN Interface" width="700">
 </p>
 
-There is another crucial advantage of the CAN over other traditional interfaces that I personally experienced. In one project, I connected an IMU sensor to a microcontroller using a cable. On random occasions, the communication kept failing, and I spent tons of time finding a 'bug' in my code. It took me an eternity to realize that the problem is not my code but the I2C interface: it works 'shity' with cables. CAN introduces positive and negative pairs so it is robust to external disturbances. So, you can use long cables with being afraid data losses. 
+There is another crucial advantage of the CAN over other traditional interfaces that I personally experienced. In one project, I connected an IMU sensor to a microcontroller using a cable. On random occasions, the communication kept failing, and I spent tons of time finding a 'bug' in my code. It took me an eternity to realize that the problem is not my code but the I2C interface: it works 'shity' with cables. CAN introduces positive and negative pairs so it is robust to external disturbances. So, you can use long cables without being afraid of data loss.
 
+To sum up, we can list the following advatages of CAN Interface:
+* Multi-master communication → any node can initiate transmission, no central master required.
+
+* Efficient arbitration → lowest identifier wins without data loss, ensuring priority for critical messages.
+
+* Robust error handling → automatic error detection, retransmission, and fault confinement.
+
+* Reliable in noisy environments → differential signaling (CAN_H, CAN_L) makes it resistant to EMI, ideal for cars and industry.
+
+* Scalability → easy to add or remove nodes without redesigning the whole system.
+
+* Broadcast nature → multiple nodes can receive one message at the same time.
+
+* Deterministic behavior → high-priority messages are guaranteed to get through quickly.
+
+* Standardized → widely used, with strong ecosystem and hardware support (especially in STM32).
+
+* Cost-effective wiring → only two wires needed for many nodes, reducing complexity compared to point-to-point links.
+
+* Backward compatibility → Classical CAN and CAN FD controllers can share the same bus (FD nodes can fall back to Classical).
+
+If you don't understand some of the technical words in the list, don't worry. We will slowly dive into the intricacies of the CAN, and eventually, you will master it. 
+ 
+## CAN Frame Format
 The figure below demonstrates the frame format of the CAN Network. We have:
  - **SOF**: Start of frame (0, 1 bit)
  - **Identifier**: 11-bit identifier for arbitration
