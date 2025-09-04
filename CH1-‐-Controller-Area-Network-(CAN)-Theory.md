@@ -1,7 +1,11 @@
+## A yet another Interface?
+
+In embedded applications, we have interfaces such as I2C, USB, SPI, and others. If so, why do we need another communication protocol that we call CAN? To make our lives difficult? To answer this question, let's look at the illustration below. It depicts the classical view of the interfaces. There is a master who can communicate with slaves, but the obvious problem here is that slaves cannot communicate with each other. In a modern car, many parts need to share information, such as the throttle sensor, ABS brakes, and dashboard. If we used something like SPI or I²C, all the data would have to pass through a single central computer, which creates a bottleneck.
+
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018215/classical_interfaces_r5sdyb.jpg" alt="Classical Interfaces" width="700">
 </p>
-
+With CAN, on the other hand, every part can send its data directly on the bus, and any other part can read it. For example, the ABS can send wheel speed information, the dashboard can display it, and the airbag system can also utilize it — all without requiring the main engine computer's prior approval.
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018214/can_interface_jnsclf.jpg" alt="CAN Interface" width="700">
 </p>
