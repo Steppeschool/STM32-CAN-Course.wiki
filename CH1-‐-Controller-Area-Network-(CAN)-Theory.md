@@ -1,4 +1,3 @@
-CAN stands for the Controller Area Network. 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018215/classical_interfaces_r5sdyb.jpg" alt="Classical Interfaces" width="700">
 </p>
