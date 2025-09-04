@@ -5,11 +5,13 @@ In embedded applications, we have interfaces such as I2C, USB, SPI, and others. 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018215/classical_interfaces_r5sdyb.jpg" alt="Classical Interfaces" width="700">
 </p>
-With CAN, on the other hand, every part can send its data directly on the bus, and any other part can read it. For example, the ABS can send wheel speed information, the dashboard can display it, and the airbag system can also utilize it — all without requiring the main engine computer's prior approval.
+With CAN, on the other hand, every part can send its data directly on the bus, and any other part can read it. For example, the ABS can send wheel speed information, the dashboard can display it, and the airbag system can also utilize it — all without requiring the main engine computer's prior approval. So, the main principle of the CAN interface is to design a bus where all the parts can exchange data to each other.
+
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018214/can_interface_jnsclf.jpg" alt="CAN Interface" width="700">
 </p>
 
+There is another crucial advantage of the CAN over other traditional interfaces that I personally experienced. In one project, I connected an IMU sensor to a microcontroller using a cable. On random occasions, the communication kept failing, and I spent tons of time finding a 'bug' in my code. It took me an eternity to realize that the problem is not my code but the I2C interface: it works 'shity' with cables. CAN introduces positive and negative pairs so it is robust to external disturbances. So, you can use long cables with being afraid data losses. 
 
 The figure below demonstrates the frame format of the CAN Network. We have:
  - **SOF**: Start of frame (0, 1 bit)
