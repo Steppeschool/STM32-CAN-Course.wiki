@@ -1,4 +1,12 @@
 CAN stands for the Controller Area Network. 
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018215/classical_interfaces_r5sdyb.jpg" alt="Classical Interfaces" width="700">
+</p>
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018214/can_interface_jnsclf.jpg" alt="CAN Interface" width="700">
+</p>
+
 
 The figure below demonstrates the frame format of the CAN Network. We have:
  - **SOF**: Start of frame (0, 1 bit)
