@@ -54,12 +54,34 @@ _* Node A realizes it lost arbitration and stops. Node B’s frame goes through 
 
 In this manner, all the nodes in the bus have the right to transmit data. The arbitration process defines the priority of messages and avoids data collisions.  In addition, a node can broadcast data to other nodes. 
 
-Let's dive into the data format in CAN. 
+Let's dive into the data format in CAN. The figure below demonstrates the frame format of the classical CAN Network. First, any frame begins with a Start of Frame (**SOF**) bit. Its value is always dominant (zero). The 11-bit **ID** follows it, marking the arbitration process. Using the scheme explained, the node with the lowest ID wins the arbitration. There is an additional bit in the arbitration field that we call **Remote Transmission Request (RTR)**. It tells whether the frame contains actual data or is simply a request for data. If a node requests data while the other is transmitting the same data, the node that is transmitting will win the arbitration:
 
-The figure below demonstrates the frame format of the CAN Network. We have:
+1. RTR = 0 (dominant) → Data Frame
+
+The frame carries a data payload (up to 8 bytes in Classical CAN).
+
+2. RTR = 1 (recessive) → Remote Frame
+
+The frame does not contain data. Instead, it requests that another node with the same identifier send back the corresponding Data Frame.
+
+After the RTR bit, we have the **IDE** (Identifier Extension) bit. We'll discuss that later, but for now, please keep in mind that its value is always dominant in the classical CAN.
+
+Next comes the reserved bit (**r0**), which is always dominant in Classical CAN.
+
+Following that, we reach the Data Length Code (**DLC**), a 4-bit field that specifies how many data bytes are in the frame (from 0 up to 8 in Classical CAN).
+
+Then comes the Data Field, which contains the actual **payload** — sensor readings, control values, or status information. The DLC determines its length.
+
+After the data, the **CRC** (Cyclic Redundancy Check) field is added. This ensures that receivers can detect transmission errors.
+
+Next is the **ACK**(Acknowledgment) field. When a node successfully receives the frame and confirms no errors, it overwrites a recessive bit with a dominant one to acknowledge the sender.
+
+Finally, the frame ends with the End of Frame (**EOF**), which consists of seven recessive bits, marking the precise boundary of the message.
+
+We have:
  - **SOF**: Start of frame (0, 1 bit)
  - **Identifier**: 11-bit identifier for arbitration
- - **RTR**: Remote Transmission Request,0 - data frame, 1 - data request
+ - **RTR**: Remote Transmission Request, 0 - data frame, 1 - data request
  - **IDE**: Identifier Extension, 0 - Standard, 1 - Extended
  - **R0**: reserved
  - **DLC**: Data Length Code, 3 bits 
