@@ -78,7 +78,7 @@ Next is the **ACK**(Acknowledgment) field. When a node successfully receives the
 
 Finally, the frame ends with the End of Frame (**EOF**), which consists of seven recessive bits, marking the precise boundary of the message.
 
-We have:
+In total, we have:
  - **SOF**: Start of frame (0, 1 bit)
  - **Identifier**: 11-bit identifier for arbitration
  - **RTR**: Remote Transmission Request, 0 - data frame, 1 - data request
@@ -96,6 +96,7 @@ We have:
 </p>
 <em>Classical CAN Frame Format</em>
 
+## Extended CAN
 The figure below illustrates the frame format of the Extended CAN. Along with the elements from the Classical CAN, it also includes the following parts:
  - SRR or RRS: Substitute Remote Request, used instead of Extended RTR, always 0
  - Identifier 2: extra 18 bits
