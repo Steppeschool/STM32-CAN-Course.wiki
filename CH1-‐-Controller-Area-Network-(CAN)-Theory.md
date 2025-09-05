@@ -5,7 +5,7 @@ In embedded applications, we have interfaces such as I2C, USB, SPI, and others. 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018215/classical_interfaces_r5sdyb.jpg" alt="Classical Interfaces" width="700">
 </p>
-With CAN, on the other hand, every part can send its data directly on the bus, and any other part can read it. For example, the ABS can send wheel speed information, the dashboard can display it, and the airbag system can also utilize it — all without requiring the main engine computer's prior approval. So, the main principle of the CAN interface is to design a bus where all the parts can exchange data to each other.
+With CAN, on the other hand, every part can send its data directly on the bus, and any other part can read it. For example, the ABS can send wheel speed information, the dashboard can display it, and the airbag system can also utilize it — all without requiring the main engine computer's prior approval. The primary principle of the CAN interface is to design a bus that allows all components to exchange data with one another.
 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757018214/can_interface_jnsclf.jpg" alt="CAN Interface" width="700">
@@ -13,7 +13,7 @@ With CAN, on the other hand, every part can send its data directly on the bus, a
 
 There is another crucial advantage of the CAN over other traditional interfaces that I personally experienced. In one project, I connected an IMU sensor to a microcontroller using a cable. On random occasions, the communication kept failing, and I spent tons of time finding a 'bug' in my code. It took me an eternity to realize that the problem is not my code but the I2C interface: it works 'shity' with cables. CAN introduces positive and negative pairs so it is robust to external disturbances. So, you can use long cables without being afraid of data loss.
 
-To sum up, we can list the following advantages of CAN Interface:
+To sum up, we can list the following advantages of the CAN Interface:
 * Multi-master communication → any node can initiate transmission, no central master required.
 
 * Efficient arbitration → lowest identifier wins without data loss, ensuring priority for critical messages.
@@ -38,8 +38,23 @@ If you don't understand some of the technical words in the list, don't worry. We
  
 ## CAN Frame Format
 
-So, how does CAN allow multiple nodes to use the same bus without data collision? Arbitration, an ingenious concept in CAN, plays a crucial role in multi-node communication. To understand it, let's literally start from bits. In CAN, we call bit 0 **dominant **while bit 1 is **recessive**. If a node sets the data bus to 0 while the other node sets it to 1, the final level of the data line would be 0! Even if 100500 nodes set the data line to 1 and a single node to 0, the outcome will be 0. It means that **zero **always wins over **one**. For the same reason, we call bit 0 dominant annd bit 1 recessive. 
+So, how does CAN allow multiple nodes to use the same bus without data collision? Arbitration, an ingenious concept in CAN, plays a crucial role in multi-node communication. To understand it, let's literally start from bits. In CAN, we call bit 0 **dominant** while bit 1 is **recessive**. If a node sets the data bus to 0 while the other node sets it to 1, the final level of the data line would be 0! Even if 100500 nodes set the data line to 1 and a single node to 0, the outcome will be 0. It means that **zero** always wins over **one**. For the same reason, we call bit 0 dominant and bit 1 recessive. 
 
+During the arbitration, nodes convey the messages' ID, and they constantly monitor the data line. If a node transmits one and but the data line remains zero, it means that the node is out of the game and can stop transmitting. In other words, one has the data with higher priority. Therefore, the lower the message ID, the higher the priority it has. Example:
+
+_* Node A wants to send message ID = 0x100 (binary: 0001 0000 0000)._
+
+_* Node B wants to send message ID = 0x080 (binary: 0000 1000 0000)._
+
+_* Both start transmitting simultaneously. Bit by bit, the bus resolves to whichever is dominant._
+
+_* At the 4th bit, Node A sends a 1 (recessive) but receives a 0 (dominant) from Node B._
+
+_* Node A realizes it lost arbitration and stops. Node B’s frame goes through without error._
+
+In this manner, all the nodes in the bus have the right to transmit data. The arbitration process defines the priority of messages and avoids data collisions.  In addition, a node can broadcast data to other nodes. 
+
+Let's dive into the data format in CAN. 
 
 The figure below demonstrates the frame format of the CAN Network. We have:
  - **SOF**: Start of frame (0, 1 bit)
