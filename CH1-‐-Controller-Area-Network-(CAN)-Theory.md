@@ -13,7 +13,7 @@ With CAN, on the other hand, every part can send its data directly on the bus, a
 
 There is another crucial advantage of the CAN over other traditional interfaces that I personally experienced. In one project, I connected an IMU sensor to a microcontroller using a cable. On random occasions, the communication kept failing, and I spent tons of time finding a 'bug' in my code. It took me an eternity to realize that the problem is not my code but the I2C interface: it works 'shity' with cables. CAN introduces positive and negative pairs so it is robust to external disturbances. So, you can use long cables without being afraid of data loss.
 
-To sum up, we can list the following advatages of CAN Interface:
+To sum up, we can list the following advantages of CAN Interface:
 * Multi-master communication → any node can initiate transmission, no central master required.
 
 * Efficient arbitration → lowest identifier wins without data loss, ensuring priority for critical messages.
@@ -37,6 +37,10 @@ To sum up, we can list the following advatages of CAN Interface:
 If you don't understand some of the technical words in the list, don't worry. We will slowly dive into the intricacies of the CAN, and eventually, you will master it. 
  
 ## CAN Frame Format
+
+So, how does CAN allow multiple nodes to use the same bus without data collision? Arbitration, an ingenious concept in CAN, plays a crucial role in multi-node communication. To understand it, let's literally start from bits. In CAN, we call bit 0 **dominant **while bit 1 is **recessive**. If a node sets the data bus to 0 while the other node sets it to 1, the final level of the data line would be 0! Even if 100500 nodes set the data line to 1 and a single node to 0, the outcome will be 0. It means that **zero **always wins over **one**. For the same reason, we call bit 0 dominant annd bit 1 recessive. 
+
+
 The figure below demonstrates the frame format of the CAN Network. We have:
  - **SOF**: Start of frame (0, 1 bit)
  - **Identifier**: 11-bit identifier for arbitration
