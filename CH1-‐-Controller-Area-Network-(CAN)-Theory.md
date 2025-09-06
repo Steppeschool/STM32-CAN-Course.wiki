@@ -97,21 +97,41 @@ In total, we have:
 <em>Classical CAN Frame Format</em>
 
 ## Extended CAN
-In classical CAN, the Identifier is 11-bit length, allowing up to 2048 identifiers within a bus. Seems like it was not enough, even if it's hard to imagine more than 2048 message types in the same bus. Hence, a new version of CAN, Extended CAN, has been introduced. It is almost identical to the classical CAN but has some notable differences:
+In classical CAN, the Identifier is 11-bit length, allowing up to 2048 identifiers within a bus. It seems like it wasn't enough, though it's hard to imagine more than 2048 message types on the same bus. Hence, a new version of CAN, Extended CAN, has been introduced. It is almost identical to the classical CAN but has some notable differences:
 
- - SRR or RRS: Substitute Remote Request, used instead of Extended RTR, always 0
- - Identifier 2: extra 18 bits
+ - SRR or RRS: Substitute Remote Request. You remember the RTR bit that defines whether the frame contains data or just a request. In Extended CAN, there is no data request. Instead, the nodes broadcast the data, and other nodes listen. So this new bit substitutes the RTR bit, and it is always dominant (0)
+- IDE: Although this bit exists in the Classical CAN, it requires some attention. The extended CAN is compatible with the Classical one. So, both types can coexist on the same bus. The IDE bit determines whether the frame is using the Standard (11-bit) or Extended (29-bit) identifier format.
+> *  IDE = 0 (dominant) → Standard frame (Classical CAN, 11-bit ID).
+> * IDE = 1 (recessive) → Extended frame (29-bit ID).
+
+Because of the way CAN arbitration works (dominant always wins over recessive), Standard frames have priority over Extended frames if both use the same 11-bit base identifier.
+ - Identifier 2: extra 18 bits to allow more possible identifiers,
  - R1: Reserved (1 bit) 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932930/extended_CAN_Frame_format_vjjobz.jpg" alt="Extanded CAN Frame Format" width="700">
 </p>
 <em>Extended CAN Frame Format</em>
 
-The Figure below shows the frame format of the Flexible Data-Rate (FD) CAN. It has additional bit elements:
+## Flexible Data-Rate (FD) CAN
+Classical CAN worked great for a long time, but as machines became smarter, some problems showed up:
+
+* Small payload → only 8 bytes max per frame. Modern applications (ADAS, radar, lidar, infotainment, over-the-air updates) often need to send much more data.
+
+* Fixed bitrate → the arbitration and the data use the same speed, typically 500 kbps or 1 Mbps. This became too slow for high-bandwidth systems.
+
+* Higher software overhead → if you need to send a 64-byte block, you have to break it into at least 8 separate CAN messages, adding delay and CPU load.
+
+Bosch introduced an upgrade to CAN that we call a Flexible Data-Rate (FD) CAN. It brings higher bandwidth and better efficiency:
+* Larger payload → up to 64 bytes per frame.
+* Bit rate switching (BRS) → arbitration still happens at a slower rate, but the data field can be sent at a much higher speed (e.g., 2–8 Mbps).
+
+The figure below illustrates the frame format in the FD CAN. I skipped the details of the arbitration because it still can be an **11-bit (Classical) or a 29-bit (Extended) identifier**. It contains additional fields:
+ 
  - **FDF**: Flexible Data Format, always recessive (1) in CAN FD Frame.
  - **BRS**: Bit Rate Switch, 0 (dominant) - same bitrate, 1(recessive) - faster data rate in data fields
  - **ESI**: Error state Indicator, 0 - error passive, 1 - error active 
+
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932931/fd_can_frame_format_s9bpzs.jpg" alt="Extanded CAN Frame Format" width="700">
 </p>
-<em>Extended CAN Frame Format</em>
+<em>Flexible Data-Rate (FD) CAN</em>
