@@ -97,7 +97,8 @@ In total, we have:
 <em>Classical CAN Frame Format</em>
 
 ## Extended CAN
-The figure below illustrates the frame format of the Extended CAN. Along with the elements from the Classical CAN, it also includes the following parts:
+In classical CAN, the Identifier is 11-bit length, allowing up to 2048 identifiers within a bus. Seems like it was not enough, even if it's hard to imagine more than 2048 message types in the same bus. Hence, a new version of CAN, Extended CAN, has been introduced. It is almost identical to the classical CAN but has some notable differences:
+
  - SRR or RRS: Substitute Remote Request, used instead of Extended RTR, always 0
  - Identifier 2: extra 18 bits
  - R1: Reserved (1 bit) 
