@@ -40,3 +40,29 @@ Internal loop-back mode can be used for a “hot self-test”, meaning the FDCAN
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757884030/stm32_can_loopback_mode_iks81g.jpg" alt="STM32 Loop-back Modes" width="700">
 </p>
+
+In this tutorial, we will use the Internal Loop-back Mode because we can test the CAN Interface without additional hardware. 
+
+## STM32 FDCAN Bit Timings
+
+The next on the to-do list is configuring the CAN Clock and bit timings. 
+
+Let's look at the clock Configuration of the STM32G491 in my project. In your case, it could be slightly different. Pay attention to the PLLQ output, whose frequency value is 40 MHz. 
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971584/stm32_fdcan_clock_etsysh.jpg" alt="STM32, clock configuration" width="700">
+</p>
+
+If you scroll a bit, you will find a field to choose the CAN Peripheral Clock Source. I chose PLLQ as the clock input. 
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
+</p>
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
+</p>
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971152/stm32_fdcan_bit_timings_l60amj.jpg" alt="STM32 Loop-back Modes" width="400">
+</p>
+
