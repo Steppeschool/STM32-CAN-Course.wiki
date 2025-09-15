@@ -1,5 +1,8 @@
-In this chapter, we work on configuring the CAN peripheral in the STM32 MCU
+After passing the tedious theoretical part of the CAN journey, we finally cover the practical aspects of the CAN Interface. In this part of the tutorial, we will configure the CAN Peripheral and test it using a mode called loop-back. 
 
+First, we need to create a new project and open the .IOC file of the project. Within Connectivity, choose the CAN Interface. I am sure you can handle all these steps. Otherwise, I will highly recommend the STM32 Programming Course for beginners:
+
+[STM32 Programgin Course](https://www.steppeschool.com/courses/stm32-programming-course)
 ## STM32 CAN Operating Modes
 
 If you open the parameter setting, you notice that there are several operating modes of the CAN Interface: **Normal, Restricted Operation, Bud Monitoring, External Loopback, and Internal Loopback.**
