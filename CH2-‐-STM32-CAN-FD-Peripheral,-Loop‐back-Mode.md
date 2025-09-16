@@ -67,6 +67,7 @@ So, the equations are:
 ```math
 CAN-frequency = \frac{Timer-Frequency}{prescaler}
 ```
+
 ```math
 time-quanta (t_{q}) = \frac{1}{CAN-frequency}
 ```
@@ -76,10 +77,12 @@ The CAN Interface has no clock to synchronize the data segments. Hence, perfect 
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758050140/stm32_fdcan_bit_timing_diagram_uw3zlo.jpg" alt="STM32 Bit Timing Diagram" width="400">
 </p>
 Do not be afraid of these technical words, because there are simple rules we can follow to configure their values. The sum of the data segments constitutes the duration of the data bit:
+
  ```math
 bit-time = 1 + Bs1 + Bs2
 ```
 In other words, the baud rate equals:
+
  ```math
 baud-rate = \frac{CAN-Frequency}{1 + Bs1 + Bs2}
 ```
