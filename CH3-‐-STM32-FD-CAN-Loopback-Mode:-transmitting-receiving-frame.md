@@ -1,1 +1,1 @@
-dfdfd
+We can generate the code after configuring the FD CAN and proceed to the next section of the tutorial: transmitting and receiving the frame. 
