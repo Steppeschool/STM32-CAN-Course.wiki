@@ -52,15 +52,27 @@ Let's look at the clock Configuration of the STM32G491 in my project. In your ca
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971584/stm32_fdcan_clock_etsysh.jpg" alt="STM32, clock configuration" width="700">
 </p>
 
-If you scroll a bit, you will find a field to choose the CAN Peripheral Clock Source. I chose PLLQ as the clock input. 
+If you scroll, you will find a field to choose the CAN Peripheral Clock Source. I chose PLLQ as the clock input. 
 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
 </p>
+Our next task is to define the prescaler to set the CAN operating frequency. Please pay attention to the fact that we have a Nominal Prescaler and a Data Prescaler. As mentioned before, the FD CAN allows increasing the frequency during the data transaction. The Nominal Prescaler dictates the frequency during the arbitration phase, while the Data Prescaler dictates the frequency during the data phase. In our case, I set both values to 32 to have 1.25 MHz in both cases. We call the reverse of this frequency a **time quanta (Tq)**, which you might encounter in other technical documents. 
 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
 </p>
+So, the general equation is:
+
+```math
+CAN-frequency = \frac{Timer-Frequency}{prescaler}
+```
+
+The CAN Interface has no clock to synchronize the data segments. Hence, perfect timing is crucial for the proper operation of the bus. In CAN, the bit time is divided into different regions to adjust the sampling point of the data. As you see from the diagram below, the bit time contains the Synchronization segment, Bit segment 1, and Bit segment 2. The synchronization segment points to the start of the bit time, and its duration is always a single time quanta. 
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758050140/stm32_fdcan_bit_timing_diagram_uw3zlo.jpg" alt="STM32 Bit Timing Diagram" width="400">
+</p>
+
 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971152/stm32_fdcan_bit_timings_l60amj.jpg" alt="STM32 Loop-back Modes" width="400">
