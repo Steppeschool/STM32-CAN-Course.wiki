@@ -57,12 +57,12 @@ If you scroll, you will find a field to choose the CAN Peripheral Clock Source. 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
 </p>
-Our next task is to define the prescaler to set the CAN operating frequency. Please pay attention to the fact that we have a Nominal Prescaler and a Data Prescaler. As mentioned before, the FD CAN allows increasing the frequency during the data transaction. The Nominal Prescaler dictates the frequency during the arbitration phase, while the Data Prescaler dictates the frequency during the data phase. In our case, I set both values to 32 to have 1.25 MHz in both cases. We call the reverse of this frequency a **time quanta (Tq)**, which you might encounter in other technical documents. 
+Our next task is to define the prescaler to set the CAN operating frequency. Please pay attention to the fact that we have a Nominal Prescaler and a Data Prescaler. As mentioned before, the FD CAN allows increasing the bit rate during the data transaction. The Nominal Prescaler dictates the frequency during the arbitration phase, while the Data Prescaler dictates the frequency during the data phase. In our case, I set both values to 32 to have 1.25 MHz in both cases. We call the reverse of this frequency a **time quanta (Tq)**, which you might encounter in other technical documents. 
 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971483/stm32_fdcan_bit_timings2_nvkpzn.jpg" alt="STM32m choosing the CAN Clock" width="400">
 </p>
-So, the general equation is:
+So, the equations are:
 
 ```math
 CAN-frequency = \frac{Timer-Frequency}{prescaler}
@@ -71,13 +71,32 @@ CAN-frequency = \frac{Timer-Frequency}{prescaler}
 time-quanta (t_{q}) = \frac{1}{CAN-frequency}
 ```
 
-The CAN Interface has no clock to synchronize the data segments. Hence, perfect timing is crucial for the proper operation of the bus. In CAN, the bit time is divided into different regions to adjust the sampling point of the data. As you see from the diagram below, the bit time contains the Synchronization segment, Bit segment 1, and Bit segment 2. The synchronization segment points to the start of the bit time, and its duration is always a single time quanta (a single time quanta). 
+The CAN Interface has no clock to synchronize the data segments. Hence, perfect timing is crucial for the proper operation of the bus. For that reason, the bit time is divided into different regions to adjust the sampling point of the data: Synchronization segment, Bit segment 1, and Bit segment 2. The synchronization segment points to the start of the bit time, and its duration is always a single time quanta (a single time quanta). Bit segment 1 (BS1, Phase segment 1 in CAN) defines the location of the sample point, while Bit segment 2 (BS2, Phase segment 2 in CAN) defines the location of the transmit point.
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758050140/stm32_fdcan_bit_timing_diagram_uw3zlo.jpg" alt="STM32 Bit Timing Diagram" width="400">
 </p>
+Do not be afraid of these technical words, because there are simple rules we can follow to configure their values. The sum of the data segments constitutes the duration of the data bit:
+ ```math
+bit-time = 1 + Bs1 + Bs2
+```
+In other words, the baud rate equals:
+ ```math
+baud-rate = \frac{CAN-Frequency}{1 + Bs1 + Bs2}
+```
+Another rule of thumb is that the sample point (BS1 + 1) must be 80-90% of the bit time, which means BS1 is quite long compared to BS2. This is to ensure that sampling occurs after the data level has completely settled. 
 
+Another essential feature of the CAN is that nodes can adjust the bit timing dynamically to prevent data errors. The nodes' frequency values can vary slightly from one another, and the lengthening or shortening of the bit time is crucial to ensure the correct operation of the bus.  **The synchronization jump width** (SJW) defines an upper bound for the amount of lengthening or shortening of the bit segments. It is programmable between one and four
+time quanta. The reference manual says:
 
+"A valid edge is defined as the first transition in a bit time from dominant to recessive bus level, provided the controller itself does not send a recessive bit. If a valid edge is detected in BS1 instead of SYNC_SEG, BS1 is extended by up to SJW, thereby delaying the sample point. Conversely, if a valid edge is detected in BS2 instead of SYNC_SEG, BS2 is shortened by up to SJW, so that the transmit point is moved earlier."
+
+Finally, I configured the bit timing parameters as shown in the figure below. The input clock frequency is 40 MHz, and the baud rate is 50 kbps for both the arbitration and data phases. 
 <p align="center">
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971152/stm32_fdcan_bit_timings_l60amj.jpg" alt="STM32 Loop-back Modes" width="400">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971152/stm32_fdcan_bit_timings_l60amj.jpg" alt="STM32 FDCAN Timings" width="600">
+</p>
+
+Finally, we need to 
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758055409/stm32_fdcan_interrupt_iljhqg.jpg" alt="STM32 CAN Interrupt Enable" width="600">
 </p>
 
