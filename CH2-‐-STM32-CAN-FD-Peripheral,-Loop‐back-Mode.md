@@ -95,7 +95,8 @@ Finally, I configured the bit timing parameters as shown in the figure below. Th
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1757971152/stm32_fdcan_bit_timings_l60amj.jpg" alt="STM32 FDCAN Timings" width="600">
 </p>
 
-Finally, we need to 
+Finally, we need to enable the interrupt within NVIC settings
+
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758055409/stm32_fdcan_interrupt_iljhqg.jpg" alt="STM32 CAN Interrupt Enable" width="600">
 </p>
