@@ -67,8 +67,11 @@ So, the general equation is:
 ```math
 CAN-frequency = \frac{Timer-Frequency}{prescaler}
 ```
+```math
+time-quanta (t_{q}) = \frac{1}{CAN-frequency}
+```
 
-The CAN Interface has no clock to synchronize the data segments. Hence, perfect timing is crucial for the proper operation of the bus. In CAN, the bit time is divided into different regions to adjust the sampling point of the data. As you see from the diagram below, the bit time contains the Synchronization segment, Bit segment 1, and Bit segment 2. The synchronization segment points to the start of the bit time, and its duration is always a single time quanta. 
+The CAN Interface has no clock to synchronize the data segments. Hence, perfect timing is crucial for the proper operation of the bus. In CAN, the bit time is divided into different regions to adjust the sampling point of the data. As you see from the diagram below, the bit time contains the Synchronization segment, Bit segment 1, and Bit segment 2. The synchronization segment points to the start of the bit time, and its duration is always a single time quanta (a single time quanta). 
 <p align="center">
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758050140/stm32_fdcan_bit_timing_diagram_uw3zlo.jpg" alt="STM32 Bit Timing Diagram" width="400">
 </p>
