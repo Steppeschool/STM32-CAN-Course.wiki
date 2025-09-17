@@ -61,3 +61,32 @@ After, I periodically send some dummy data through the CAN Interface:
     /* USER CODE BEGIN 3 */
   }
 ```
+Finally, I define the callback function and receive data:
+
+```c
+void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
+{
+  FDCAN_RxHeaderTypeDef   RxHeader;
+  if((RxFifo0ITs & FDCAN_IT_RX_FIFO0_NEW_MESSAGE) != RESET)
+  {
+    /* Retrieve Rx messages from RX FIFO0 */
+    if (HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &RxHeader, Rx) != HAL_OK)
+    {
+    /* Reception Error */
+    Error_Handler();
+    }
+    if (HAL_FDCAN_ActivateNotification(hfdcan, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0) != HAL_OK)
+    {
+      /* Notification Error */
+      Error_Handler();
+    }
+  }
+}
+
+Also, do not forget to define some auxiliary variables:
+```c
+uint8_t  Tx[10];
+uint8_t  Rx[10];
+
+static FDCAN_TxHeaderTypeDef   Tx_header;
+```
