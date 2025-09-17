@@ -40,3 +40,24 @@ Within the main function, we start the CAN and enable the RX interrupt:
   }
 
 ```
+
+After, I periodically send some dummy data through the CAN Interface:
+```c
+  while (1)
+  {
+	  for (int i=0; i<12; i++)
+	  {
+	   Tx[i]++;
+	  }
+
+	  if (HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, &Tx_header, Tx)!= HAL_OK)
+	  {
+	   Error_Handler();
+	  }
+	  HAL_Delay (1000);
+
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+```
