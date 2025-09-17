@@ -10,7 +10,7 @@ First, within MX_FDCAN1_Init(), I define a masking filter:
   filter_config.IdType = FDCAN_STANDARD_ID;
 ```
 
-Also, we have a struct to define the transmitting frame:
+Also, we have a struct to define the transmitting frame. Please pay attention that the ID of the transmitting frame should match the one we defined in the filter. 
 ```c
   Tx_header.Identifier = 0x77;
   Tx_header.IdType = FDCAN_STANDARD_ID; // Satndard 11-bit ID
