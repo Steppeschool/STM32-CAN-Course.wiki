@@ -135,3 +135,28 @@ The figure below illustrates the frame format in the FD CAN. I skipped the detai
 <img src="https://res.cloudinary.com/dtomwj847/image/upload/v1756932931/fd_can_frame_format_s9bpzs.jpg" alt="Extanded CAN Frame Format" width="700">
 </p>
 <em>Flexible Data-Rate (FD) CAN</em>
+
+## CAN Filtering
+
+Another extremely crucial element of the CAN protocol is frame filtering. On a typical bus, there may be dozens or even hundreds of nodes exchanging data at the same time. If every single frame had to be received and processed by each node, it would place a massive burden on the microcontroller. Even powerful processors would waste cycles handling irrelevant data.
+
+In reality, most nodes only need a small subset of the total traffic. For instance, a controller responsible for the lighting system in a car does not need to care about frames related to engine management or braking systems. To address this, CAN controllers implement acceptance filters.
+
+These filters examine the identifier field of each incoming frame. If the identifier matches the criteria defined by the filter, the frame is accepted and passed on to the host processor. If not, the controller discards the frame silently. In this way, the processor only receives the data it truly needs, dramatically reducing workload and improving system efficiency.
+
+In STM32 MCUs, three types of filtering techniques are implemented:
+
+* Range Filters. You can define a range of IDs to be accepted. For example, accept frames whose IDs lie within 12-28
+* ID of the received frame has to be a specific value.
+* Classical Filter. The process is performed in two stages. First, the acceptance mask defines which bits of the incoming identifier are relevant and which can be ignored. Bits set to 0 in the mask are treated as “don’t care,” meaning their value does not affect the comparison.
+
+In the second stage, the remaining “active” bits of the identifier are compared against the acceptance code. If they match, the frame is accepted by the CAN controller and passed on to the host processor. Otherwise, the frame is discarded.
+
+This two-stage mechanism allows very flexible filtering. A filter can be configured to accept only one specific identifier, or an entire group of identifiers that share a common prefix. For example, by masking the last four bits of the identifier, a node could subscribe to 16 consecutive identifiers at once, while ignoring everything else on the bus.
+
+Last but not least, multiple filters can be combined to create a more complex filtering scheme. Each filter entry can cover a different range of identifiers or target specific message groups. By cascading several filters, a node can precisely tailor which messages it accepts, even in a very crowded network. For example, one filter could capture engine-related frames, another could handle diagnostic messages, while a third might accept only safety-critical signals. This modular approach ensures that each node receives exactly the data it needs — no more and no less — while keeping processor workload as low as possible.
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1758230096/stm32_fd_can_filtering_di7lna.jpg" alt="STM32 CAN FIltering scheme" width="700">
+</p>
+<em>STM32 CAN FIltering scheme</em>
