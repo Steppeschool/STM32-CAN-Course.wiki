@@ -41,11 +41,13 @@ If you don't understand some of the technical terms in the list, please don't wo
 The CAN Interface employs differential signalling to improve the reliability of the communication. In single-ended systems, noise directly impacts the transmitted signal, making the system prone to errors. On the other hand, in differential signal routing, the outcome is the difference between two signals. It implies that the noise will be cancelled out since it will affect the pair of wires equally. In the CAN Interface, we call them CAN negative (CAN_L) and CAN positive (CAN_P).
 
 <p align="center">
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1759061265/stm32_can_differential_ended_hkzpjs.jpg" alt="CAN Frame Format" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1759061265/stm32_can_differential_ended_hkzpjs.jpg" alt="CAN differential signalling" width="700">
 </p>
+
 To summarize, we can depict the CAN bus as follows: multiple nodes share the CAN_L, CAN_H, and GND Pins. It is worth mentioning that CAN usually requires special hardware, a CAN Transceiver, to connect the different nodes to the bus. 
+
 <p align="center">
-<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1759070368/stm32_can_bus_routing_f56jae.jpg" alt="CAN Frame Format" width="700">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1759070368/stm32_can_bus_routing_f56jae.jpg" alt="CAN Bus routing" width="700">
 </p>
 
 
