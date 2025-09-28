@@ -34,8 +34,17 @@ To sum up, we can list the following advantages of the CAN Interface:
 
 * Backward compatibility → Classical CAN and CAN FD controllers can share the same bus (FD nodes can fall back to Classical).
 
-If you don't understand some of the technical words in the list, don't worry. We will slowly dive into the intricacies of the CAN, and eventually, you will master it. 
- 
+If you don't understand some of the technical terms in the list, please don't worry. We will gradually delve into the intricacies of the CAN, and eventually, you will become proficient in it. 
+
+## CAN Routing
+
+The CAN Interface employs differential signalling to improve the reliability of the communication. In single-ended systems, noise has a direct effect on the transmitted signal, making the system error-prone. On the other hand, in differential signal routing, the outcome is the difference between two signals. It implies that the noise will be cancelled out since it will affect the pair of wires equally. In the CAN Interface, we call them CAN negative (CAN_L) and CAN positive (CAN_P).
+
+<p align="center">
+<img src="https://res.cloudinary.com/dtomwj847/image/upload/v1759061265/stm32_can_differential_ended_hkzpjs.jpg" alt="CAN Frame Format" width="700">
+</p>
+
+
 ## CAN Frame Format
 
 So, how does CAN allow multiple nodes to use the same bus without data collision? Arbitration, an ingenious concept in CAN, plays a crucial role in multi-node communication. To understand it, let's literally start from bits. In CAN, we call bit 0 **dominant** while bit 1 is **recessive**. If a node sets the data bus to 0 while the other node sets it to 1, the final level of the data line would be 0! Even if 100500 nodes set the data line to 1 and a single node to 0, the outcome will be 0. It means that **zero** always wins over **one**. For the same reason, we call bit 0 dominant and bit 1 recessive. 
